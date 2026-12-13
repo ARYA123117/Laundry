@@ -1,11 +1,11 @@
-@php($sisa=$u->kuotaSisa())@php($kuota=\App\Models\Setting::g('premium_kuota'))
+@php($sisa=$u->kuotaSisa())@php($kuota=$u->kuotaTotal())
 <div class="grid xl:grid-cols-3 gap-4">
  <div class="xl:col-span-2 card !p-6" style="background:linear-gradient(100deg,rgba(8,44,70,.92),rgba(8,44,70,.45)),url(https://images.unsplash.com/photo-1617811449482-31093c8cee16?auto=format&fit=crop&w=1200&q=70) center/cover;color:#fff;border:0">
   <p class="text-sm opacity-80">Cucian numpuk?</p><h2 class="text-3xl font-extrabold mt-1 max-w-md leading-tight">Pilih mitra, kurir yang jemput.</h2>
   <a href="{{ route('orders.create') }}" class="btn mt-5">+ Pesan laundry</a></div>
  <div class="card"><div class="flex justify-between items-start"><div><h2 class="font-bold text-lg">Premium</h2><p class="text-sm muted">Antar jemput gratis</p></div><span class="pill {{ $u->premiumAktif()?'bg-emerald-100 text-emerald-800':'bg-slate-100 text-slate-600' }}">{{ $u->premiumAktif()?'Aktif':'Belum aktif' }}</span></div>
   <div class="flex items-center gap-4 mt-4"><svg width="86" height="86" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#d6e9f1" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="#1ba6c0" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="{{ 213.6*(1-($u->premiumAktif()&&$kuota?$sisa/$kuota:0)) }}" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-size="22" font-weight="800" fill="#0c2b3d">{{ $sisa }}</text></svg>
-   <div class="text-sm"><b>{{ $sisa }} dari {{ $kuota }}</b> kuota tersisa bulan ini.@if($u->premiumAktif())<div class="muted text-xs mt-1">Berlaku s.d. {{ $u->premium_until->translatedFormat('d M Y') }}</div>@endif</div></div>
+   <div class="text-sm"><b>{{ $sisa }} dari {{ $kuota }}</b> antar jemput gratis tersisa.@if($u->premiumAktif())<div class="muted text-xs mt-1">Berlaku s.d. {{ $u->premium_until->translatedFormat('d M Y') }}</div>@endif</div></div>
   <a href="{{ route('premium') }}" class="btn btn-o text-sm mt-4">{{ $u->premiumAktif()?'Kelola premium':'Lihat paket premium' }}</a></div>
 </div>
 <div class="flex justify-between items-end mt-8 mb-3"><div><h2 class="font-bold text-xl">Katalog mitra laundry</h2><p class="text-sm muted">Klik mitra untuk langsung memesan di sana.</p></div><a href="{{ route('katalog') }}" class="text-sm ul">Lihat semua</a></div>

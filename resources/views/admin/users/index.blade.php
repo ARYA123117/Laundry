@@ -40,7 +40,7 @@
    <div class="col-span-2 md:col-span-1 order-3 md:order-none text-sm">
     <span class="inline-flex items-center gap-2 font-semibold"><i class="h-2 w-2 rounded-full {{ $x->aktif?'bg-emerald-500':'bg-amber-500' }}"></i>{{ $x->aktif?'Aktif':'Nonaktif' }}<span class="md:hidden pill bg-sky-100 text-sky-900 capitalize !font-semibold">{{ $x->role }}</span></span>
     @if($x->role==='customer')
-     @if($ps==='aktif')<span class="block text-xs text-amber-700 font-semibold mt-0.5" title="Premium berlaku sampai {{ $x->premium_until->translatedFormat('d M Y') }}">★ Premium · s.d. {{ $x->premium_until->translatedFormat('d M Y') }}</span>
+     @if($ps==='aktif')<span class="block text-xs text-amber-700 font-semibold mt-0.5" title="Premium berlaku sampai {{ $x->premium_until->translatedFormat('d M Y') }}">★ Premium · s.d. {{ $x->premium_until->translatedFormat('d M Y') }} · sisa {{ $x->kuotaSisa() }} gratis</span>
      @elseif($ps==='dihentikan')<span class="block text-xs text-rose-700 font-semibold mt-0.5" title="Akun nonaktif, jadi premium berhenti. Berlaku lagi bila akun diaktifkan sebelum {{ $x->premium_until->translatedFormat('d M Y') }}.">⏸ Premium dihentikan</span>
      @elseif($ps==='berakhir')<span class="block text-xs muted mt-0.5">Premium berakhir {{ $x->premium_until->translatedFormat('d M Y') }}</span>
      @else<span class="block text-xs muted mt-0.5">Reguler</span>@endif

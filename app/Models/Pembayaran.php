@@ -30,13 +30,21 @@ class Pembayaran extends Model {
             if ($p->tipe === 'order') $p->order?->setelahLunas($p); else $p->selesaiPremium();
         });
     }
-    /** Langganan premium aktif 30 hari (diperpanjang dari tanggal berakhir bila masih aktif). */
+    /** Langganan premium 30 hari + jatah antar jemput gratis. Diperpanjang dari tanggal berakhir bila masih aktif, dan jatah ikut bertambah. */
     public function selesaiPremium(): void {
         $u = User::whereKey($this->user_id)->lockForUpdate()->firstOrFail();
-        $from = $u->premiumBerlaku() ? $u->premium_until : today();
-        $u->update(['premium_until' => $from->copy()->addDays(30)]);
-        Transaksi::create(['peran' => 'admin', 'tipe' => 'langganan', 'jumlah' => $this->jumlah, 'keterangan' => "Langganan Premium — {$u->name} ({$this->midtrans_order_id})"]);
-        Notifikasi::kirim($u, 'Premium aktif', 'Gratis ongkir untuk '.Setting::g('premium_kuota').' pesanan antar jemput per bulan.', route('premium'));
-        Notifikasi::admin('Langganan premium baru', "{$u->name} · Rp ".number_format($this->jumlah, 0, ',', '.'), route('pendapatan'));
+        $perpanjang = $u->premiumBerlaku();
+        $from = $perpanjang ? $u->premium_until : today();
+        $n = Setting::g('premium_kuota');
+        $data = ['premium_until' => $from->copy()->addDays(30)];
+        if (!$perpanjang) { $data['premium_kuota_total'] = $n; $data['premium_kuota_mulai'] = now(); }                                   // langganan baru: hitung jatah dari nol
+        elseif ($u->premium_kuota_mulai) $data['premium_kuota_total'] = (int) $u->premium_kuota_total + $n;                              // perpanjang: jatah menumpuk
+        else { $data['premium_kuota_total'] = Setting::g('premium_kuota') + $n; $data['premium_kuota_mulai'] = now()->startOfMonth(); } // akun lama: alihkan ke sistem baru tanpa menghilangkan pemakaian bulan ini
+        $u->update($data);
+        $u->refresh();
+        $rp = 'Rp '.number_format($this->jumlah, 0, ',', '.'); $sampai = $u->premium_until->translatedFormat('d M Y');
+        Transaksi::create(['peran' => 'admin', 'tipe' => 'langganan', 'jumlah' => $this->jumlah, 'keterangan' => ($perpanjang ? 'Perpanjangan' : 'Langganan')." Premium — {$u->name} ({$this->midtrans_order_id})"]);
+        Notifikasi::kirim($u, $perpanjang ? 'Premium diperpanjang' : 'Premium aktif', "Berlaku sampai {$sampai}. Jatah antar jemput gratis bertambah {$n}, total sisa {$u->kuotaSisa()}.", route('premium'));
+        Notifikasi::admin($perpanjang ? 'Perpanjangan premium' : 'Langganan premium baru', "{$u->name} · {$rp} masuk · aktif s.d. {$sampai} · jatah +{$n}", route('pendapatan'));
     }
 }
