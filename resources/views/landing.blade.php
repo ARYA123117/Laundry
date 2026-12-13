@@ -37,6 +37,7 @@ body.in .t i{transform:none}
 @keyframes pop{from{transform:scale(0)}}
 .rg{position:absolute;border-radius:50%;border:1.6px solid rgba(255,255,255,.55);transition:all .9s var(--ease);animation:fi 1.2s 1s backwards}@keyframes fi{from{opacity:0}}
 .con{position:absolute;height:3px;border-radius:3px;background:#fff;transform-origin:right;transform:scaleX(0);transition:transform .6s var(--out)}.con.show{transform:none}
+.rg,.con{display:none!important}
 .cap{position:absolute;display:flex;gap:14px;transform:translateY(-50%);text-align:left;max-width:300px;color:#fff;text-shadow:0 2px 14px rgba(8,40,60,.55)}
 .cap .bar{width:3px;border-radius:3px;background:#fff;transform-origin:top;transform:scaleY(0);transition:transform .6s var(--out)}.cap.show .bar{transform:none}
 .cap .tx{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--out)}.cap.show .tx{clip-path:inset(0)}
