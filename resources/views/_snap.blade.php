@@ -4,7 +4,7 @@
 .bs-ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(7,28,41,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:bsin .3s ease}
 .bs-card{background:#fff;border-radius:26px;padding:34px 40px;text-align:center;max-width:340px;box-shadow:0 30px 80px rgba(7,28,41,.4);animation:bspop .5s cubic-bezier(.22,1,.36,1)}
 .bs-card b{display:block;font-size:20px;font-weight:800;color:#0c2b3d;margin-top:14px}.bs-card span{display:block;font-size:14px;color:#4b6b7c;margin-top:6px}
-.bs-card svg{width:84px;height:84px}.bs-c{stroke-dasharray:166;stroke-dashoffset:166;animation:bsdraw .6s .15s ease forwards}.bs-k{stroke-dasharray:48;stroke-dashoffset:48;animation:bsdraw .4s .6s ease forwards}
+.bs-card svg{display:block;margin:0 auto;width:84px;height:84px}.bs-c{stroke-dasharray:166;stroke-dashoffset:166;animation:bsdraw .6s .15s ease forwards}.bs-k{stroke-dasharray:48;stroke-dashoffset:48;animation:bsdraw .4s .6s ease forwards}
 @keyframes bsin{from{opacity:0}to{opacity:1}}@keyframes bspop{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:none}}@keyframes bsdraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.bs-ov,.bs-card,.bs-c,.bs-k{animation:none;stroke-dashoffset:0}}
 </style>
