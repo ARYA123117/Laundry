@@ -2,9 +2,9 @@
 @if(filled(config('midtrans.client_key')))<script src="{{ \App\Services\Midtrans::snapJs() }}" data-client-key="{{ config('midtrans.client_key') }}"></script>@endif
 <style>
 .bs-ov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(7,28,41,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:bsin .3s ease}
-.bs-card{background:#fff;border-radius:26px;padding:34px 40px;text-align:center;max-width:340px;box-shadow:0 30px 80px rgba(7,28,41,.4);animation:bspop .5s cubic-bezier(.22,1,.36,1)}
+.bs-card{background:#fff;border-radius:26px;padding:34px 40px;text-align:center;width:min(340px,calc(100vw - 48px));box-sizing:border-box;box-shadow:0 30px 80px rgba(7,28,41,.4);animation:bspop .5s cubic-bezier(.22,1,.36,1)}
 .bs-card b{display:block;font-size:20px;font-weight:800;color:#0c2b3d;margin-top:14px}.bs-card span{display:block;font-size:14px;color:#4b6b7c;margin-top:6px}
-.bs-card svg{display:block;margin:0 auto;width:84px;height:84px}.bs-c{stroke-dasharray:166;stroke-dashoffset:166;animation:bsdraw .6s .15s ease forwards}.bs-k{stroke-dasharray:48;stroke-dashoffset:48;animation:bsdraw .4s .6s ease forwards}
+.bs-ic{display:grid;place-items:center;width:100%}.bs-ic svg{display:block;width:84px;height:84px;flex:none}.bs-c{stroke-dasharray:166;stroke-dashoffset:166;animation:bsdraw .6s .15s ease forwards}.bs-k{stroke-dasharray:48;stroke-dashoffset:48;animation:bsdraw .4s .6s ease forwards}
 @keyframes bsin{from{opacity:0}to{opacity:1}}@keyframes bspop{from{opacity:0;transform:scale(.88) translateY(12px)}to{opacity:1;transform:none}}@keyframes bsdraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.bs-ov,.bs-card,.bs-c,.bs-k{animation:none;stroke-dashoffset:0}}
 </style>
@@ -12,7 +12,7 @@
 let bayarTimer=null;
 function tampilSukses(){
   const o=document.createElement('div');o.className='bs-ov';o.setAttribute('role','status');
-  o.innerHTML='<div class="bs-card"><svg viewBox="0 0 56 56" fill="none"><circle class="bs-c" cx="28" cy="28" r="26" stroke="#22c55e" stroke-width="3"/><path class="bs-k" d="M16 29l8 8 16-17" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Pembayaran berhasil</b><span>Terima kasih! Memperbarui halaman...</span></div>';
+  o.innerHTML='<div class="bs-card"><div class="bs-ic"><svg viewBox="0 0 56 56" fill="none"><circle class="bs-c" cx="28" cy="28" r="26" stroke="#22c55e" stroke-width="3"/><path class="bs-k" d="M16 29l8 8 16-17" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><b>Pembayaran berhasil</b><span>Terima kasih! Memperbarui halaman...</span></div>';
   document.body.append(o);
 }
 async function bayar(url, btn){
