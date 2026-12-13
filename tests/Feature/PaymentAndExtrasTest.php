@@ -232,4 +232,18 @@ class PaymentAndExtrasTest extends TestCase
         $this->assertGreaterThan(0, Transaksi::where('tipe', 'komisi')->count());
         $this->assertGreaterThan(0, Transaksi::where('tipe', 'pendapatan_mitra')->count());
     }
+
+    public function test_pendapatan_mitra_menampilkan_dana_tertahan_sebelum_pesanan_selesai(): void
+    {
+        [, $cust, $mitra, , $l] = $this->dunia();
+        $o = $this->order($cust, $mitra, $l, ['status' => 'siap', 'metode' => 'antar_sendiri', 'harga_layanan' => 20000]);
+        Pembayaran::create(['user_id' => $cust->id, 'order_id' => $o->id, 'tipe' => 'order', 'jumlah' => 20000, 'midtrans_order_id' => 'ORD-tahan', 'status' => 'lunas', 'dibayar_at' => now()]);
+
+        $this->actingAs($mitra)->get('/pendapatan')->assertOk()->assertSee('Menunggu pesanan selesai')->assertSee($o->kode);
+        $this->assertEquals(0, Transaksi::where('peran', 'mitra')->count(), 'belum selesai, belum tercatat');
+
+        $o->fresh()->selesaikan();
+        $this->actingAs($mitra)->get('/pendapatan')->assertOk()->assertDontSee('Menunggu pesanan selesai')->assertSee('Pendapatan laundry');
+        $this->assertEquals(1, Transaksi::where('peran', 'mitra')->where('tipe', 'pendapatan_mitra')->count());
+    }
 }
