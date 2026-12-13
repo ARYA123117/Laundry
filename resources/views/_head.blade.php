@@ -1,0 +1,1 @@
+<div class="flex flex-wrap items-end justify-between gap-3 mb-6"><div><h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">{{ $t }}</h1>@isset($s)<p class="muted mt-1">{{ $s }}</p>@endisset</div>{!! $a ?? '' !!}</div>
