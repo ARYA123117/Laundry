@@ -22,22 +22,17 @@ $ic=['<path d="M4 4h10l6 6v10H4z"/><circle cx="9" cy="9" r="1.4"/>','<circle cx=
 body.in .t i{transform:none}
 #mist{position:absolute;top:0;bottom:0;width:34vw;background:radial-gradient(ellipse at center,rgba(240,250,255,.8),transparent 70%);filter:blur(10px);opacity:0;pointer-events:none;z-index:3}
 #hero{contain:paint;height:100vh;height:100svh;min-height:680px}#slides,#rail{will-change:transform}
-#foam,#foamt{position:absolute;left:-4%;right:-4%;pointer-events:none;will-change:transform}
-#foam{bottom:-36%;aspect-ratio:2400/760;z-index:7;transform-origin:50% 100%}#foamt{top:-6%;aspect-ratio:2400/620;z-index:7;opacity:0}
+#foam,#foamt,.rg,.con{display:none!important}
 .cv{position:absolute;inset:0;display:block;width:100%;height:100%;will-change:transform}
 .d1{animation:d1 26s ease-in-out infinite alternate}.d2{opacity:.85;animation:d2 34s ease-in-out infinite alternate}
 @keyframes d1{from{transform:translate3d(-2.5%,0,0)}to{transform:translate3d(2.5%,0,0)}}
 @keyframes d2{from{transform:scaleX(-1) translate3d(3%,0,0)}to{transform:scaleX(-1) translate3d(-3%,4%,0)}}
 .off *{animation-play-state:paused!important}
-#foam::after{content:'';position:absolute;left:0;right:0;top:100%;height:150vh;background:linear-gradient(#f4fafd,#eaf6fb 35%)}
-#fade{position:absolute;left:0;right:0;bottom:-2px;height:14%;z-index:8;pointer-events:none;background:linear-gradient(180deg,rgba(234,246,251,0),rgba(234,246,251,.35) 55%,rgba(234,246,251,.9) 88%,#eaf6fb)}
+#fade{position:absolute;left:0;right:0;bottom:-2px;height:18%;z-index:8;pointer-events:none;background:linear-gradient(180deg,rgba(234,246,251,0),rgba(234,246,251,.35) 55%,rgba(234,246,251,.9) 88%,#eaf6fb)}
 #rail{position:absolute;inset:0;z-index:10;pointer-events:none}
 .th{position:absolute;pointer-events:auto;border-radius:50%;border:3px solid rgba(255,255,255,.92);background-size:cover;background-position:center;box-shadow:0 10px 26px rgba(8,44,70,.35);transition:top .9s var(--ease),left .9s var(--ease),width .9s var(--ease),height .9s var(--ease),box-shadow .3s,transform .3s;animation:pop .7s var(--out) backwards}
 .th:hover{transform:scale(1.07)}.th.on{box-shadow:0 0 0 9px rgba(255,255,255,.55),0 10px 26px rgba(8,44,70,.35)}
 @keyframes pop{from{transform:scale(0)}}
-.rg{position:absolute;border-radius:50%;border:1.6px solid rgba(255,255,255,.55);transition:all .9s var(--ease);animation:fi 1.2s 1s backwards}@keyframes fi{from{opacity:0}}
-.con{position:absolute;height:3px;border-radius:3px;background:#fff;transform-origin:right;transform:scaleX(0);transition:transform .6s var(--out)}.con.show{transform:none}
-.rg,.con{display:none!important}
 .cap{position:absolute;display:flex;gap:14px;transform:translateY(-50%);text-align:left;max-width:300px;color:#fff;text-shadow:0 2px 14px rgba(8,40,60,.55)}
 .cap .bar{width:3px;border-radius:3px;background:#fff;transform-origin:top;transform:scaleY(0);transition:transform .6s var(--out)}.cap.show .bar{transform:none}
 .cap .tx{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--out)}.cap.show .tx{clip-path:inset(0)}
